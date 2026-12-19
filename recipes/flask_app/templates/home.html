@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for( 'static', filename='css/home_style.css') }}">
+    <title>Home Page</title>
+</head>
+
+<body>
+    <header class="topNav">
+        <h1>Submitted Recipes</h1>
+        <p></p>
+        <h2>Welcome {{ session.user_name }}!</h2>
+        <nav>
+            <a href="/food/create">Add a recipe to the collection</a>
+            <a href="/users/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <section class="leftSideBox">
+            <h2>All Recipes: </h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name: </th>
+                        <th>Description: </th>
+                        <th>Prep Time:</th>
+                        <th>Instructions: </th>
+                        <th>Posted by: </th>
+                        <!-- <th>Actions</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for food in foods %}
+                    <tr>
+                        <td> {{ food.name }}
+                            
+                        </td>
+                        <!-- <td><a href="/food/view/{{ food.id }}"> More </a></td> -->
+                        <td>{{ food.description }} </td>
+                        <td> {{ food.prep_time }}  </td>
+                        <td>{{ food.instructions }} </td>
+                        <td> {{ food.host.first_name }} </td>  <!--called as host instead of user table name-->
+                        
+                        {% if session.user_id == food.user_id %}
+                        <td><a href="/food/edit/{{ food.id }}">Edit</a></td>
+                        <td><a href="/food/delete/{{ food.id }}">Delete</a></td>
+                        
+                        {% endif %}
+                    </tr>
+                    
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</body>
+
+</html>

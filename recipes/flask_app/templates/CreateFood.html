@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for( 'static', filename='css/create_style.css') }}">
+    <title>Create Recipe</title>
+</head>
+<body>
+    <header class="topNav">
+        <h1>What recipe is being added?</h1>
+        <nav>
+            <a href="/users/home">Home Page</a>
+            <a href="/users/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="middleNav">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <div id="popup">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+                <button onclick="popup.remove()">Okay</button>
+            </div>
+            {% endif %}
+        {% endwith %}
+
+        <form action="/food/create" method="post">
+            <input type="hidden" name="user_id" value="{{ session.user_id }}">
+            <div class="form-group">
+                <label for="name">Name : </label>
+                <input type="text" id="name" name="name">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description : </label>
+                <input type="text" id="description" name="description">
+            </div>
+
+            <div class="form-group">
+                <label for="prep_time">Under 30 min?</label>
+                <label for="option">Yes</label>
+                <input type="radio" id="prep_time" name="option"></input>
+                <label for="option">No</label>
+                <input type="radio" id="prep_time" name="option"></input>
+            </div>
+
+
+            <div class="form-group">
+                <label for="instructions">Instructions: </label>
+                <textarea type="textarea" id="instructions" name="instructions" cols="85" rows="35"></textarea>
+            </div>            
+
+            
+
+            <div class="actions">
+                <a href="/users/home"><button type="button" class="cancel-button">Cancel</button></a>
+                <input type="submit" value="Submit">
+            </div>
+        </form>
+    </main>
+</body>
+</html>
